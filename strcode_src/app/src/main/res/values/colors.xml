@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F5F5F7</color>
+    <color name="input_bar_solid">#FFFFFF</color>
+    <color name="primary">#26262A</color>
+    <!-- 开关开启态专用色：深浅模式统一为品牌蓝，避免跟随 primary 在深色下反成近白导致"白轨道+白滑块"糊成一片 -->
+    <color name="switch_on">#2E7CF6</color>
+    <color name="primary_button">#26262A</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#8A8A90</color>
+    <color name="border">#E6E6EB</color>
+    <!-- 设置页板块：接近白的浅灰背景 + 纯白卡片 -->
+    <color name="settings_bg">#F9F9FB</color>
+    <color name="settings_card">#FFFFFF</color>
+    <color name="user_bubble">#26262A</color>
+    <color name="ai_bubble">#F2F2F7</color>
+    <color name="tool_bg">#F3F3F5</color>
+    <color name="scrim">#66000000</color>
+    <color name="ok">#22A06B</color>
+    <color name="err">#E5484D</color>
+    <color name="blue">#4285F4</color>
+    <color name="deep_pill_bg_on">#E8F0FE</color>
+    <color name="deep_icon_off_filter">#00000000</color>
+    <color name="top_gradient_start">#B3FFFFFF</color>
+    <!-- 底部输入栏柔光晕（浅色主题）：线性底光 + 径向弥散，低饱和蓝 -->
+    <color name="bottom_glow_linear_start">#2E4285F4</color>
+    <color name="bottom_glow_linear_mid">#1A4285F4</color>
+    <color name="bottom_glow_linear_end">#004285F4</color>
+    <color name="bottom_glow_radial_start">#384285F4</color>
+    <color name="bottom_glow_radial_end">#004285F4</color>
+    <color name="icon_bg_gradient_start">#CCFFFFFF</color>
+    <color name="icon_bg_solid">#E6FFFFFF</color>
+    <color name="model_pill_bg">#E6FFFFFF</color>
+    <!-- 胶囊/悬浮按钮：纯色不透明背景，无边框 -->
+    <color name="chip_solid">#FFFFFF</color>
+    <color name="nav_icon_tint">#2A2E35</color>
+    <!-- 临时命令会话按钮图标：浅色模式黑色 -->
+    <color name="menu_overlay">#F5FFFFFF</color>
+    <color name="menu_item_press">#14000000</color>
+    <!-- 高危命令确认卡：不透明实底，避免聊天内容从卡后透出 -->
+    <color name="confirm_bg">#FDEDED</color>
+    <color name="confirm_bg_stroke">#E5484D</color>
+    <color name="confirm_title">#E5484D</color>
+    <color name="confirm_cmd_text">#24292F</color>
+    <color name="confirm_risk_text">#8F5A00</color>
+    <color name="confirm_btn_reject_bg">#14000000</color>
+    <color name="confirm_btn_reject_text">#5C6470</color>
+    <!-- AI 提问卡：不透明实底，避免聊天内容从卡后透出 -->
+    <color name="ask_bg">#EEF2FF</color>
+    <color name="ask_bg_stroke">#7B8FD6</color>
+    <color name="ask_title">#4A6CF7</color>
+    <color name="ask_text">#24292F</color>
+    <color name="ask_input_bg">#FFFFFF</color>
+    <color name="ask_input_stroke">#C9D4FF</color>
+    <color name="ask_hint">#9AA3B2</color>
+    <color name="ask_chip_bg">#FFFFFF</color>
+    <color name="ask_chip_stroke">#C9D4F0</color>
+    <color name="ask_chip_text">#24292F</color>
+    <color name="ask_chip_sel_bg">#E8EEFF</color>
+    <color name="ask_chip_sel_text">#2B4AE6</color>
+    <color name="ask_confirm_bg">#9AA3B2</color>
+    <color name="ask_confirm_disabled_bg">#B9C4DE</color>
+    <color name="ask_confirm_disabled_text">#E6EBF5</color>
+    <!-- 数据统计页 -->
+    <color name="stats_bg">#F5F5F7</color>
+    <color name="stats_card">#FFFFFF</color>
+    <color name="stats_sub">#F1F1F6</color>
+    <color name="stats_dot">#E3E3E8</color>
+    <color name="stats_bar_start">#7E57C2</color>
+    <color name="stats_bar_end">#B39DDB</color>
+    <color name="stats_line">#B39DDB</color>
+    <color name="stats_line_fill">#5C6BC0</color>
+    <color name="stats_donut_in">#5C6BC0</color>
+    <color name="stats_donut_out">#7E57C2</color>
+    <color name="stats_donut_reason">#A0CBFF</color>
+</resources>

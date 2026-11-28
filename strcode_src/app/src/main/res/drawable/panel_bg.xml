@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 右侧面板底：仅左上/左下圆角（贴着屏幕右边缘，四角全圆会露出背景，显得奇怪） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/surface" />
+    <corners android:topLeftRadius="24dp" android:bottomLeftRadius="24dp"
+        android:topRightRadius="0dp" android:bottomRightRadius="0dp" />
+</shape>

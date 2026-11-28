@@ -1,0 +1,114 @@
+
+allprojects {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        mavenCentral()
+    }
+}
+buildscript {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:4.1.2'
+        classpath 'com.tencent.mm:AndResGuard-gradle-plugin:1.2.21'
+    }
+}
+apply plugin: 'com.android.application'
+apply plugin: 'AndResGuard'
+android {
+    compileSdkVersion 30
+    defaultConfig {
+        applicationId "com.shuochen"
+        minSdkVersion 24
+        targetSdkVersion 30
+        versionCode 1
+        versionName "1.0"
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+        }
+    }
+}
+andResGuard {
+    sourceApk = "/tmp/final_input.apk"
+    sourceBuildType = "debug"
+    mergeDuplicatedRes = false
+    metaName = "res"
+    use7zip = false
+    useSign = false
+    keepRoot = false
+    whiteList = [
+        "R.mipmap.*", "R.string.*", "R.raw.*",
+        "R.drawable.b9",
+        "R.drawable.btn_download",
+        "R.drawable.btn_send",
+        "R.drawable.ic_about",
+        "R.drawable.ic_file_folder",
+        "R.drawable.ic_file_html",
+        "R.drawable.ic_file_ppt",
+        "R.drawable.ic_file_txt",
+        "R.drawable.ic_fold",
+        "R.drawable.ic_image_btn",
+        "R.drawable.ic_knowledge",
+        "R.drawable.ic_mcp",
+        "R.drawable.ic_memory",
+        "R.drawable.ic_model_deepseek",
+        "R.drawable.ic_model_default",
+        "R.drawable.ic_model_doubao",
+        "R.drawable.ic_model_kimi",
+        "R.drawable.ic_model_qwen",
+        "R.drawable.ic_model_wenxin",
+        "R.drawable.ic_model_zhipu",
+        "R.drawable.ic_notification",
+        "R.drawable.ic_offline",
+        "R.drawable.ic_personal",
+        "R.drawable.ic_pts",
+        "R.drawable.ic_qqbot",
+        "R.drawable.ic_qqgroup",
+        "R.drawable.ic_schedule",
+        "R.drawable.ic_stats",
+        "R.drawable.ic_terminal",
+        "R.drawable.ic_theme",
+        "R.drawable.ic_tools",
+        "R.drawable.ic_update",
+        "R.drawable.ic_version",
+        "R.drawable.ic_voice",
+        "R.drawable.provider_amazon_bedrock",
+        "R.drawable.provider_ant_ling",
+        "R.drawable.provider_anthropic",
+        "R.drawable.provider_azure_openai_responses",
+        "R.drawable.provider_cerebras",
+        "R.drawable.provider_cloudflare_ai_gateway",
+        "R.drawable.provider_cloudflare_workers_ai",
+        "R.drawable.provider_fireworks",
+        "R.drawable.provider_github_copilot",
+        "R.drawable.provider_google",
+        "R.drawable.provider_groq",
+        "R.drawable.provider_minimax",
+        "R.drawable.provider_mistral",
+        "R.drawable.provider_moonshotai",
+        "R.drawable.provider_nvidia",
+        "R.drawable.provider_openai",
+        "R.drawable.provider_openai_codex",
+        "R.drawable.provider_opencode",
+        "R.drawable.provider_openrouter",
+        "R.drawable.provider_together",
+        "R.drawable.provider_vercel_ai_gateway",
+        "R.drawable.provider_xai",
+        "R.drawable.provider_xiaomi",
+        "R.drawable.regenerate",
+        "R.drawable.select",
+        "R.drawable.sx",
+        "R.drawable.tavily_mark",
+        "R.drawable.ud_icon_external_filled",
+        "R.drawable.ud_icon_external_outlined",
+        "R.drawable.user_avatar"
+    ]
+}

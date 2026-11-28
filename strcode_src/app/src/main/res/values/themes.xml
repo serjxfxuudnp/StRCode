@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Shuochen" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryContainer">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnim</item>
+    </style>
+
+    <style name="WindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+    </style>
+
+    <!-- 下拉弹出菜单动画 -->
+    <style name="PopupAnim">
+        <item name="android:windowEnterAnimation">@anim/popup_in</item>
+        <item name="android:windowExitAnimation">@anim/popup_out</item>
+    </style>
+
+    <!-- 产物弹窗动画：底部滑入滑出 + 整体缩放 -->
+    <style name="ProductsDialogAnim">
+        <item name="android:windowEnterAnimation">@anim/dialog_products_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_products_out</item>
+    </style>
+
+    <!-- 页面弹窗主题（仅平板端使用）：parent 必须是 Dialog 系列，否则下层 Activity 窗口被隐藏 → 后面全黑。
+         windowIsTranslucent 保证下层主界面继续绘制；圆角卡片背景走 windowBackground。 -->
+    <style name="Theme.Shuochen.PageDialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryContainer">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@drawable/page_dialog_bg</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowAnimationStyle">@style/SettingsDialogAnim</item>
+    </style>
+
+    <!-- 兼容旧引用的别名 -->
+    <style name="Theme.Shuochen.SettingsDialog" parent="Theme.Shuochen.PageDialog" />
+
+    <style name="SettingsDialogAnim" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_products_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_products_out</item>
+    </style>
+
+    <!-- 登录输入框 -->
+
+    <!-- 主按钮 -->
+</resources>

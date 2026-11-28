@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 记录 ImageView/TextView 当前待加载的服务端图标名，避免视图复用后错位赋值 -->
+    <item name="remote_icon" type="id" />
+</resources>

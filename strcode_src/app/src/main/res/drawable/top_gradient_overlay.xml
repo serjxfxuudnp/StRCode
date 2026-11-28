@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 顶部渐变遮罩条：从半透明白往下渐隐到全透明，悬浮按钮/胶囊浮于其上 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:startColor="@color/top_gradient_start"
+        android:endColor="#00FFFFFF" />
+</shape>

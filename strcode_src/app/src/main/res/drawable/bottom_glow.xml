@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部输入栏柔光：底层整条底边柔光向上渐隐 + 上层底部中间弥散光斑。
+     关键：径向半径必须小于 View 高度(220dp)，确保渐变在到达 View 顶部前衰减为全透明，避免硬切割边。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 底层：整条底边柔光，自下而上经中间色平滑渐隐到全透明（angle=90：start 在底、end 在顶） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="90"
+                android:startColor="@color/bottom_glow_linear_start"
+                android:centerColor="@color/bottom_glow_linear_mid"
+                android:centerY="0.45"
+                android:endColor="@color/bottom_glow_linear_end" />
+        </shape>
+    </item>
+    <!-- 上层：底部中间集中的弥散光斑；半径 78%<100%，保证顶部全透明、无切割 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="1.0"
+                android:gradientRadius="180dp"
+                android:startColor="@color/bottom_glow_radial_start"
+                android:endColor="@color/bottom_glow_radial_end" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 待发送图片卡片：与悬浮输入栏同风格，纯色圆角面板 + 细边框 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/input_bar_solid"/>
+    <corners android:radius="20dp"/>
+    <stroke
+        android:width="1dp"
+        android:color="@color/border"/>
+</shape>

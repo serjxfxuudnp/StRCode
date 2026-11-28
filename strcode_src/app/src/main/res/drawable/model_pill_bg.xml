@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 悬浮模型胶囊：纯白底（深色模式自动跟随 bg）+ 1dp 灰边框，无阴影 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/model_pill_bg" />
+    <corners android:radius="20dp"/>
+    <stroke
+        android:width="1dp"
+        android:color="@color/border"/>
+</shape>

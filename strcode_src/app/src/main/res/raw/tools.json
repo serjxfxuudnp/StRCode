@@ -1,0 +1,1438 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "write_file",
+      "description": "在当前对话的独立工作区中写入或创建一个文件（文本）。路径用相对路径。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "文件相对路径"
+          },
+          "content": {
+            "type": "string",
+            "description": "文件完整内容"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_file",
+      "description": "读取工作区文件的文本内容。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_files",
+      "description": "列出工作区中的文件与目录。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "edit_file",
+      "description": "在文件中查找并替换一段文本。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "find": {
+            "type": "string"
+          },
+          "replace": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "find",
+          "replace"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "download_url",
+      "description": "从网络下载一个 URL 的内容并保存到工作区。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "保存的相对路径"
+          }
+        },
+        "required": [
+          "url",
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_shell",
+      "description": "在本地 Linux 终端（Alpine 3.23 精简系统，busybox 命令）内执行一条 shell 命令并返回输出，命令以 root 身份运行、无需密码。终端内的 /root/Workspace 映射安卓本地 /storage/emulated/0/StRCode/Workspace，两者是同一目录、双向实时同步；工作区文件用 cd /root/Workspace 访问。可用来管理文件、运行脚本、查看系统状态等。该系统已内置 python3 与 node 运行时，可直接执行 /root/Workspace 里的 .py / .js 脚本。只有终端已安装时才可使用；若未安装，请告知用户去 设置 → 终端 安装。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "要执行的 shell 命令，如 ls -la /root/Workspace 或 cat /etc/os-release"
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_read_file",
+      "description": "读取终端（Linux Ubuntu 系统）内某个文件的文本内容。路径使用终端内的绝对路径，如 /root/test.py。只有终端已安装时才可使用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "终端内文件的绝对路径"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_write_file",
+      "description": "在终端（Linux Ubuntu 系统）内写入或创建一个文件（文本）。路径使用终端内绝对路径，如 /root/test.py。只有终端已安装时才可使用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "终端内文件绝对路径"
+          },
+          "content": {
+            "type": "string",
+            "description": "文件完整内容"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_edit_file",
+      "description": "在终端（Linux Ubuntu 系统）内某个文件中查找并替换一段文本。只有终端已安装时才可使用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "终端内文件绝对路径"
+          },
+          "find": {
+            "type": "string",
+            "description": "要查找的原文"
+          },
+          "replace": {
+            "type": "string",
+            "description": "替换后的文本"
+          }
+        },
+        "required": [
+          "path",
+          "find",
+          "replace"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_shell_status",
+      "description": "查询终端当前执行状态：是否有命令正在运行、运行的命令是什么、以及最近的输出日志。当你用 workspace_shell 启动了耗时的命令（如安装软件 apt install、编译、下载大文件）后，用本工具查看它是否还在运行、有没有报错、是否已完成。返回字段：running(是否在运行)、command(正在运行的命令)、log(最近日志)。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_shell_close",
+      "description": "主动关闭当前的临时命令行会话。当你已经完成一批终端命令任务、确认不再需要执行命令时，调用本工具结束会话，侧边栏的命令行状态按钮会随之隐藏。若当前没有进行中的会话也无妨。注意：关闭后如需再执行命令，会自动创建新的 15 分钟会话。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_time",
+      "description": "获取当前日期与时间（北京时间，含时间戳）。适合回答'现在几点/今天日期'等问题。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calculate",
+      "description": "计算一个数学表达式的值。支持 + - * / % ^、括号、一元负号、科学计数法；可用函数 sqrt/cbrt/abs/sin/cos/tan/asin/acos/atan/ln/log10(log)/exp/floor/ceil/round/pow/min/max/random()，常量 pi、e。适合进行数值计算、单位换算、百分比、利息、面积体积等计算。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "type": "string",
+            "description": "要计算的数学表达式，如 (2+3)*4 或 sqrt(144) 或 pow(2,10)"
+          }
+        },
+        "required": [
+          "expression"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "fetch_url_text",
+      "description": "从网络获取一个 URL（网页/文本/JSON/API）的内容并以文本形式返回，供你阅读与分析。适合查询网页、调用公开 API、读取在线文本。二进制文件请用 download_url。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "要抓取的完整 URL（http/https）"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "unit_convert",
+      "description": "单位换算。支持 长度(mm/cm/m/km/in/ft)、重量(g/kg/ton/lb/oz)、温度(C/F/K)、数据(B/KB/MB/GB/TB)、时间(s/min/h/day/week)、面积(m2/km2/亩)、体积(L/mL/m3)。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "description": "数值"
+          },
+          "from": {
+            "type": "string",
+            "description": "源单位"
+          },
+          "to": {
+            "type": "string",
+            "description": "目标单位"
+          }
+        },
+        "required": [
+          "value",
+          "from",
+          "to"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "json_to_csv",
+      "description": "把 JSON 数组（对象数组）转成 CSV 文本。字段名取所有对象键的并集，值自动转义。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "string",
+            "description": "JSON 数组，如 [{...},{...}]"
+          }
+        },
+        "required": [
+          "json"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "http_get",
+      "description": "发起 HTTP GET 请求，返回状态码和响应内容（文本）。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "description": "超时秒数，默认30"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_url",
+      "description": "检查一个 URL 是否可访问及响应状态码。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_http_headers",
+      "description": "获取一个 URL 的 HTTP 响应头。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "csv_to_json",
+      "description": "把 CSV 文本转换为 JSON 数组（第一行作为字段名）。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "csv": {
+            "type": "string"
+          },
+          "delimiter": {
+            "type": "string",
+            "description": "分隔符，默认逗号"
+          }
+        },
+        "required": [
+          "csv"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_mkdir",
+      "description": "在终端（Linux Ubuntu）内创建目录。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "终端内绝对路径"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_list",
+      "description": "列出终端（Linux Ubuntu）内某个目录的内容。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "终端内绝对路径，默认 /"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "generate_image",
+      "description": "根据用户的需求生成一张图片。调用前必须先把用户的说法改写为更具体、更利于绘画模型理解的描述：补充主体、场景、光线、色调、构图、风格等细节并适当拓写（不得原样转发用户原话）。根据用户对图片比例/方向（横图、竖图、方图）的要求选择合适的size参数：方图用1024x1024，横图用1024x768或1280x720，竖图用768x1024或720x1280；用户未明确要求时默认1024x1024。生成完成后在回复中只告知用户图片已生成，严禁在文字回复中输出图片URL、下载链接或任何图片地址，图片会自动显示在对话气泡中。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "改写并润色后的图片描述（中文）"
+          },
+          "size": {
+            "type": "string",
+            "description": "图片尺寸：1024x1024（方图）/1024x768（横图）/768x1024（竖图）/1280x720（横图）/720x1280（竖图），默认1024x1024"
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_tools",
+      "description": "获取当前可用的全部工具清单（名称与说明）。当需要操作文件、执行终端命令、请求网络、处理数据等具体任务时，先调用本工具查看有哪些工具可用。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "description": "运行测试命令（如 gradlew test、pytest、make check 等）并返回真实执行输出，用于代码改完后的自动化验证闭环。高危命令会先请求用户确认。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "要执行的完整测试命令"
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "verify",
+      "description": "按校验清单逐条执行命令并断言输出包含期望内容，返回每项 pass/fail，用于交付前多项检查（编译结果、文件存在、版本号等）。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "校验项名称"
+                },
+                "command": {
+                  "type": "string",
+                  "description": "执行的命令"
+                },
+                "expect_contains": {
+                  "type": "string",
+                  "description": "期望输出包含的子串"
+                }
+              },
+              "required": [
+                "name",
+                "command"
+              ]
+            },
+            "description": "校验清单，逐条执行"
+          }
+        },
+        "required": [
+          "checks"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "design_arch",
+      "description": "架构先行工具：针对复杂工程改动先产出架构设计方案文档（存 arch/ 目录）并弹确认卡等待用户确认，用户允许后才进入实施；拒绝则调整设计重新提交。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "要设计的任务目标"
+          },
+          "title": {
+            "type": "string",
+            "description": "设计标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "完整架构设计 Markdown 内容（背景/方案/改动清单/风险/实施顺序）"
+          }
+        },
+        "required": [
+          "task",
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "semantic_search_code",
+      "description": "对工作区源码做语义检索（符号/类名/函数优先的近似语义搜索），返回 TopN 匹配文件、行号、代码片段与符号，用于快速定位代码位置。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "语义检索关键词，如'上下文压缩'、'确认卡'、'数据库建表'"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "parallel_execute",
+      "description": "多 Agent 并行子任务拆分：把一个大任务拆成相互独立的子任务列表并行执行（各自独立对话与工具循环），返回各子任务结果汇总，再据此整合产出。适合多文件、多方向并行改造。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subtasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "子任务编号如 t1/t2"
+                },
+                "desc": {
+                  "type": "string",
+                  "description": "子任务描述，须自包含可独立执行"
+                }
+              },
+              "required": [
+                "id",
+                "desc"
+              ]
+            },
+            "description": "相互独立的子任务列表"
+          },
+          "max_parallel": {
+            "type": "integer",
+            "description": "最大并行数，默认 3"
+          }
+        },
+        "required": [
+          "subtasks"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ask_user",
+      "description": "向用户提出一个问题，并提供一个可点选的选项卡片（AI 气泡下方展示）。问题文字与选项数量完全由 AI 决定（1-6 个），引擎会强制追加一个\"其他\"选项；用户点选某个选项并点击确定后继续，选\"其他\"时用户可在输入框填写自定义内容。调用后工具会阻塞等待用户作答，得到答案后作为工具结果返回给 AI（含 answer/is_other/other_text）。适合 AI 需要在多方案、偏好、信息确认等场景下主动征询用户时使用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "要向用户提出的问题"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "候选选项列表（1-4 个），引擎会自动追加\"其他\"选项"
+          }
+        },
+        "required": [
+          "question",
+          "options"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_add",
+      "description": "把一条值得长期记住的事实写入记忆库（跨会话永久保留，后续对话会自动参考）。当用户在对话中透露身份、职业、明确偏好与习惯、长期项目背景、固定配置、重要约定时，主动调用本工具记住。不要记录临时提问或一次性任务。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "要记住的事实，用一句中文陈述"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类，只能是 偏好/身份/事实/约定/其他 之一，默认 事实"
+          }
+        },
+        "required": [
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_search",
+      "description": "搜索记忆库中已保存的长期记忆。当用户询问『你记得我…吗』『我之前说过什么』或你需要确认某个长期事实时调用。query 留空则返回全部记忆。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "搜索关键词，留空返回全部"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_delete",
+      "description": "从记忆库删除一条记忆。按 id 或内容匹配删除，二选一。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "记忆条目 id"
+          },
+          "content": {
+            "type": "string",
+            "description": "要删除的记忆内容（包含匹配）"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_get",
+      "description": "按 id 精确读取一条记忆的完整内容（含分类、来源、引用次数、时间）。当你需要查看某条具体记忆的详情、或在更新前确认当前内容时调用。也可传 content 按内容包含匹配。id 与 content 二选一。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "记忆条目 id"
+          },
+          "content": {
+            "type": "string",
+            "description": "要查找的记忆内容（包含匹配）"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_update",
+      "description": "更新一条已存在的记忆的内容或分类。必须提供 id（先用 memory_search 或 memory_get 查到 id）。content 与 category 至少提供一个。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "要更新的记忆条目 id"
+          },
+          "content": {
+            "type": "string",
+            "description": "新的记忆内容；不填则保持原内容"
+          },
+          "category": {
+            "type": "string",
+            "description": "新分类，只能是 偏好/身份/事实/约定/其他 之一；不填则保持原分类"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "knowledge_add",
+      "description": "把一条知识写入知识库（跨会话永久保留，后续相关提问会自动检索到）。当用户提供需要长期留存的资料、笔记、规范、文档片段、常用答案时主动调用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "知识条目标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "知识正文内容"
+          },
+          "tags": {
+            "type": "string",
+            "description": "标签，多个用逗号分隔，便于检索"
+          }
+        },
+        "required": [
+          "title",
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "knowledge_search",
+      "description": "按关键词检索知识库中的知识条目。当回答需要引用用户此前保存的资料、规范、笔记或常用答案时调用。query 留空则返回全部。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索关键词，留空返回全部"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "knowledge_delete",
+      "description": "从知识库删除一条知识。按 id 或标题匹配删除，二选一。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "知识条目 id"
+          },
+          "title": {
+            "type": "string",
+            "description": "要删除的知识标题（包含匹配）"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "knowledge_get",
+      "description": "按 id 精确读取一条知识的完整内容（标题、正文、标签、时间）。当你需要查看某条具体知识的详情、或在更新前确认当前内容时调用。也可传 title 按标题包含匹配。id 与 title 二选一。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "知识条目 id"
+          },
+          "title": {
+            "type": "string",
+            "description": "要查找的知识标题（包含匹配）"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "knowledge_update",
+      "description": "更新一条已存在的知识条目。必须提供 id（先用 knowledge_search 或 knowledge_get 查到 id）。title/content/tags 至少提供一个，未提供的字段保持原值。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "要更新的知识条目 id"
+          },
+          "title": {
+            "type": "string",
+            "description": "新标题；不填则保持原值"
+          },
+          "content": {
+            "type": "string",
+            "description": "新正文；不填则保持原值"
+          },
+          "tags": {
+            "type": "string",
+            "description": "新标签（逗号分隔）；不填则保持原值"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "local_image",
+      "description": "本地生图（一次性简易版）：在设备本地把描述渲染成图片。注意：复杂图片必须改用 image_canvas + image_draw + image_done 分步绘制，避免一次输出过多参数超出平台限制。本工具仅用于简单场景，参数尽量少（通常只传 prompt 和 ratio），不要一次填写全部可选参数。生成后返回图片本地路径并存入系统图库。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "画面描述，尽可能具体：主体、场景、风格、构图、氛围等"
+          },
+          "ratio": {
+            "type": "string",
+            "description": "宽高比：1:1、16:9、9:16、4:3、3:4、3:2、2:3、21:9，默认1:1",
+            "enum": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "3:2",
+              "2:3",
+              "21:9"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "description": "自定义宽度像素（与height同时给出时优先于ratio）"
+          },
+          "height": {
+            "type": "integer",
+            "description": "自定义高度像素"
+          },
+          "quality": {
+            "type": "integer",
+            "description": "输出分辨率，指长边像素，256-2048，越高越精细，默认1024"
+          },
+          "background": {
+            "type": "string",
+            "description": "背景颜色，如 #FFFFFF、navy、'transparent'(透明背景)。不填默认白色"
+          },
+          "background_opacity": {
+            "type": "number",
+            "description": "背景不透明度 0-1，默认1"
+          },
+          "opacity": {
+            "type": "number",
+            "description": "整体画面不透明度 0-1，默认1"
+          },
+          "palette": {
+            "type": "string",
+            "description": "整体配色方案，如 暖色调/冷色调/莫兰迪/马卡龙/赛博朋克/复古/极简黑白/大地色/霓虹"
+          },
+          "primary_color": {
+            "type": "string",
+            "description": "主色（主体大面积使用），颜色值如 #4A90E2 或 red"
+          },
+          "secondary_color": {
+            "type": "string",
+            "description": "辅色（次要区域使用）"
+          },
+          "accent_color": {
+            "type": "string",
+            "description": "点缀色（少量高亮/焦点使用）"
+          },
+          "color_count": {
+            "type": "integer",
+            "description": "用色数量上限，控制画面简洁或丰富"
+          },
+          "color_bold": {
+            "type": "boolean",
+            "description": "true=高饱和鲜艳明亮"
+          },
+          "color_muted": {
+            "type": "boolean",
+            "description": "true=低饱和柔和灰调"
+          },
+          "style": {
+            "type": "string",
+            "description": "艺术风格，如 扁平插画/写实/水彩/油画/像素风/线稿/极简/几何/卡通风/国风/3D立体/涂鸦"
+          },
+          "mood": {
+            "type": "string",
+            "description": "氛围情绪，如 明亮欢快/暗黑深邃/梦幻柔和/复古怀旧/科技未来/宁静治愈"
+          },
+          "lighting": {
+            "type": "string",
+            "description": "光影效果，如 柔和自然光/逆光剪影/霓虹发光/体积光/明暗对比强烈"
+          },
+          "texture": {
+            "type": "string",
+            "description": "纹理质感，如 细腻颗粒/磨砂/网格/纸张纹理/无"
+          },
+          "gradient": {
+            "type": "string",
+            "description": "渐变方式，如 线性渐变/径向渐变/多色渐变/无渐变"
+          },
+          "grain": {
+            "type": "boolean",
+            "description": "true=叠加颗粒感"
+          },
+          "line_style": {
+            "type": "string",
+            "description": "描边风格，如 细致描边/粗犷描边/无描边/手绘线条"
+          },
+          "stroke_width": {
+            "type": "number",
+            "description": "描边粗细像素，0表示由AI决定"
+          },
+          "shapes": {
+            "type": "string",
+            "description": "形状语言，如 几何硬朗/圆润柔和/尖锐棱角/有机自然"
+          },
+          "composition": {
+            "type": "string",
+            "description": "构图方式，如 居中构图/对称构图/三分法/留白极简/满版饱满"
+          },
+          "complexity": {
+            "type": "string",
+            "description": "繁简程度，如 极简/简约/适中/精细/繁复华丽"
+          },
+          "symmetry": {
+            "type": "boolean",
+            "description": "true=整体左右或上下对称"
+          },
+          "centered": {
+            "type": "boolean",
+            "description": "true=主体居中"
+          },
+          "layers": {
+            "type": "integer",
+            "description": "前后层次数量提示，0表示由AI决定"
+          },
+          "text": {
+            "type": "string",
+            "description": "画面内需要绘制的文字（可选）"
+          },
+          "font_style": {
+            "type": "string",
+            "description": "画面字体风格，如 优雅衬线/现代无衬线/手写体/粗体标题"
+          },
+          "primary_color_opacity": {
+            "type": "number",
+            "description": "主色透明度 0-1（或0-100），仅影响用主色绘制的图形，通过 fill-opacity 实现"
+          },
+          "secondary_color_opacity": {
+            "type": "number",
+            "description": "辅色透明度 0-1（或0-100）"
+          },
+          "accent_color_opacity": {
+            "type": "number",
+            "description": "点缀色透明度 0-1（或0-100）"
+          },
+          "overlay_color": {
+            "type": "string",
+            "description": "覆盖在整张画面最上层的颜色，如 #FF0000、rgba(255,0,0,0.3)，形成统一色调蒙版（渲染层真实叠加）"
+          },
+          "overlay_opacity": {
+            "type": "number",
+            "description": "覆盖蒙版强度 0-1，默认0.3，需与 overlay_color 配合使用"
+          },
+          "layer_order": {
+            "type": "string",
+            "description": "从底层到顶层的图层覆盖顺序描述，如'蓝天背景→远山→太阳→近处草地→人物'。SVG后绘制者覆盖先绘制者，模型按此顺序排列元素"
+          },
+          "format": {
+            "type": "string",
+            "description": "输出格式 png/jpg/webp，默认png",
+            "enum": [
+              "png",
+              "jpg",
+              "webp"
+            ]
+          },
+          "filename": {
+            "type": "string",
+            "description": "自定义保存文件名（不含扩展名），默认自动生成"
+          },
+          "padding": {
+            "type": "integer",
+            "description": "画面四周留白像素 0-512"
+          },
+          "render_scale": {
+            "type": "integer",
+            "description": "超采样倍数1-3，先高分辨率渲染再缩小，线条更平滑"
+          },
+          "antialias": {
+            "type": "boolean",
+            "description": "抗锯齿"
+          },
+          "return_svg": {
+            "type": "boolean",
+            "description": "是否在结果中返回SVG源码"
+          },
+          "variants": {
+            "type": "integer",
+            "description": "一次生成张数1-4"
+          },
+          "background_style": {
+            "type": "string",
+            "description": "背景样式：纯色/线性渐变/径向渐变/棋盘格"
+          },
+          "background_gradient_angle": {
+            "type": "number",
+            "description": "背景渐变角度（度）"
+          },
+          "background_pattern": {
+            "type": "string",
+            "description": "背景装饰图案：网格/点阵/条纹/波点"
+          },
+          "checkerboard_preview": {
+            "type": "boolean",
+            "description": "透明背景用棋盘格展示（仅预览）"
+          },
+          "saturation": {
+            "type": "number",
+            "description": "整体饱和度0-2，1为原始，0灰度，2浓烈"
+          },
+          "brightness": {
+            "type": "number",
+            "description": "整体亮度-1到1"
+          },
+          "contrast": {
+            "type": "number",
+            "description": "整体对比度0-2，1为原始"
+          },
+          "hue_shift": {
+            "type": "number",
+            "description": "色相旋转0-360度，一键换色调"
+          },
+          "color_temperature": {
+            "type": "number",
+            "description": "色温-1冷到1暖"
+          },
+          "color_blind": {
+            "type": "integer",
+            "description": "色盲模拟：0无/1红色盲/2绿色盲/3蓝色盲",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "duotone": {
+            "type": "string",
+            "description": "双色调，格式'深色,浅色'，如'#1a1a2e,#e94560'，画面按灰度映射两色"
+          },
+          "gradient_map": {
+            "type": "string",
+            "description": "渐变映射，格式'色1,色2,色3...'，按明暗映射到多色渐变"
+          },
+          "sepia": {
+            "type": "number",
+            "description": "怀旧褐色调强度0-1"
+          },
+          "posterize": {
+            "type": "integer",
+            "description": "色调分离色阶数2-16，0关闭"
+          },
+          "blur": {
+            "type": "number",
+            "description": "整体模糊半径0-40"
+          },
+          "glow_intensity": {
+            "type": "number",
+            "description": "发光强度0-1"
+          },
+          "shadow": {
+            "type": "number",
+            "description": "投影强度0-1"
+          },
+          "shadow_dx": {
+            "type": "number",
+            "description": "投影水平偏移"
+          },
+          "shadow_dy": {
+            "type": "number",
+            "description": "投影垂直偏移"
+          },
+          "shadow_blur": {
+            "type": "number",
+            "description": "投影模糊半径"
+          },
+          "shadow_color": {
+            "type": "string",
+            "description": "投影颜色"
+          },
+          "inner_shadow": {
+            "type": "number",
+            "description": "内阴影强度0-1"
+          },
+          "inner_shadow_color": {
+            "type": "string",
+            "description": "内阴影颜色"
+          },
+          "outline_width": {
+            "type": "number",
+            "description": "整体描边粗细0-20"
+          },
+          "outline_color": {
+            "type": "string",
+            "description": "整体描边颜色"
+          },
+          "pixelate": {
+            "type": "integer",
+            "description": "像素化块大小0-64，0关闭"
+          },
+          "oil_paint": {
+            "type": "integer",
+            "description": "油画效果半径0-16"
+          },
+          "oil_levels": {
+            "type": "integer",
+            "description": "油画色阶2-16"
+          },
+          "watercolor": {
+            "type": "boolean",
+            "description": "水彩效果"
+          },
+          "sketch": {
+            "type": "boolean",
+            "description": "素描效果"
+          },
+          "vignette": {
+            "type": "number",
+            "description": "暗角强度0-1"
+          },
+          "noise": {
+            "type": "number",
+            "description": "噪点强度0-1"
+          },
+          "emboss": {
+            "type": "boolean",
+            "description": "浮雕效果"
+          },
+          "rotation": {
+            "type": "number",
+            "description": "整体旋转角度"
+          },
+          "expand_canvas": {
+            "type": "boolean",
+            "description": "旋转时扩展画布避免裁切"
+          },
+          "flip_h": {
+            "type": "boolean",
+            "description": "水平镜像"
+          },
+          "flip_v": {
+            "type": "boolean",
+            "description": "垂直镜像"
+          },
+          "perspective": {
+            "type": "number",
+            "description": "透视倾斜-100到100"
+          },
+          "tile_cols": {
+            "type": "integer",
+            "description": "水平平铺列数"
+          },
+          "tile_rows": {
+            "type": "integer",
+            "description": "垂直平铺行数"
+          },
+          "crop_x": {
+            "type": "integer",
+            "description": "裁剪起点X"
+          },
+          "crop_y": {
+            "type": "integer",
+            "description": "裁剪起点Y"
+          },
+          "crop_w": {
+            "type": "integer",
+            "description": "裁剪宽度"
+          },
+          "crop_h": {
+            "type": "integer",
+            "description": "裁剪高度"
+          },
+          "stroke_color": {
+            "type": "string",
+            "description": "统一描边颜色"
+          },
+          "dash_style": {
+            "type": "string",
+            "description": "虚线/点线样式"
+          },
+          "line_cap": {
+            "type": "string",
+            "description": "线帽 butt/round/square",
+            "enum": [
+              "butt",
+              "round",
+              "square"
+            ]
+          },
+          "line_join": {
+            "type": "string",
+            "description": "连接 miter/round/bevel",
+            "enum": [
+              "miter",
+              "round",
+              "bevel"
+            ]
+          },
+          "corner_radius": {
+            "type": "number",
+            "description": "统一圆角半径"
+          },
+          "stroke_scale": {
+            "type": "number",
+            "description": "描边倍率"
+          },
+          "symmetry_axis": {
+            "type": "string",
+            "description": "对称轴：水平/垂直/中心"
+          },
+          "frame": {
+            "type": "boolean",
+            "description": "绘制装饰性画框"
+          },
+          "border": {
+            "type": "boolean",
+            "description": "加边框"
+          },
+          "rule_of_thirds_grid": {
+            "type": "boolean",
+            "description": "主体遵循三分法构图"
+          },
+          "max_elements": {
+            "type": "integer",
+            "description": "图元数量上限"
+          },
+          "font_size": {
+            "type": "number",
+            "description": "画面文字字号"
+          },
+          "font_color": {
+            "type": "string",
+            "description": "画面文字颜色"
+          },
+          "text_position": {
+            "type": "string",
+            "description": "文字位置：上/中/下/左/右"
+          },
+          "letter_spacing": {
+            "type": "number",
+            "description": "字间距"
+          },
+          "text_stroke": {
+            "type": "boolean",
+            "description": "文字描边"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "description": "生图LLM输出token上限，防SVG被截断"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "生成创造性0-1，越低越稳定"
+          },
+          "retry_on_fail": {
+            "type": "integer",
+            "description": "SVG失败自动重试次数0-5"
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "image_canvas",
+      "description": "分步生图第1步：建立画布。只传少量基础参数，然后用 image_draw 分多次画入图形元素，最后用 image_done 完成。禁止一次性输出整张图。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ratio": {
+            "type": "string",
+            "description": "宽高比：1:1、16:9、9:16、4:3、3:4、3:2、2:3，默认1:1"
+          },
+          "background": {
+            "type": "string",
+            "description": "背景颜色如 #FFFFFF、navy，或 transparent 表示透明背景"
+          },
+          "quality": {
+            "type": "integer",
+            "description": "输出长边像素 256-2048，默认1024"
+          },
+          "style": {
+            "type": "string",
+            "description": "整体风格，如 扁平插画、水彩、赛博朋克、国风"
+          },
+          "palette": {
+            "type": "string",
+            "description": "配色方案，如 暖色、冷色、莫兰迪"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "image_draw",
+      "description": "分步生图第2步：绘制一层。每次只提交一小段 SVG 图形元素（一个 rect/circle/path/ellipse/text，或一小簇相关元素），按从背景到主体的顺序重复调用 6-12 次。严禁提交完整 svg 文档，严禁一次画完所有元素。颜色与透明度用 fill、stroke、fill-opacity、stroke-opacity 表达，后画的覆盖先画的，可在 defs 中定义渐变与滤镜提升质感。每次返回都带真实进度。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "canvas_id": {
+            "type": "string",
+            "description": "image_canvas 返回的画布ID；省略则自动使用当前画布"
+          },
+          "svg": {
+            "type": "string",
+            "description": "一小段 SVG 图形元素，如 <circle cx=\"100\" cy=\"100\" r=\"50\" fill=\"#f00\"/>，不要包含 svg 根元素"
+          }
+        },
+        "required": [
+          "svg"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "image_done",
+      "description": "分步生图最后一步：把已绘制的各层合成为图片，本地渲染后存入系统图库。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "canvas_id": {
+            "type": "string",
+            "description": "画布ID；省略则自动使用当前画布"
+          },
+          "format": {
+            "type": "string",
+            "description": "输出格式 png/jpg/webp，默认png"
+          },
+          "filename": {
+            "type": "string",
+            "description": "可选文件名（不含扩展名）"
+          },
+          "saturation": {
+            "type": "number",
+            "description": "饱和度 0-2，默认1"
+          },
+          "brightness": {
+            "type": "number",
+            "description": "亮度 -1~1，默认0"
+          },
+          "contrast": {
+            "type": "number",
+            "description": "对比度 0-2，默认1"
+          },
+          "vignette": {
+            "type": "number",
+            "description": "暗角 0-1，默认0"
+          }
+        }
+      }
+    }
+  }
+]

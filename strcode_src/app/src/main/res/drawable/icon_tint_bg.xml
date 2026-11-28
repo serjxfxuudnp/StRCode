@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 输入栏内按钮：半透明圆形底，透出毛玻璃层 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/icon_bg_tint"/>
+    <corners android:radius="999dp"/>
+</shape>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 手机：侧栏是抽屉，可开可关；对话区自适应全宽 -->
+    <bool name="pin_nav">false</bool>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ 官方系统启动窗口：背景 + 居中图标（108dp 规格，主体在安全区内） -->
+    <style name="Theme.Shuochen.Splash" parent="Theme.Shuochen">
+        <item name="android:windowSplashScreenBackground">@color/bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_brand_icon_black</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+    </style>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 启动开屏主题（低版本回退）：用 windowBackground 展示背景 + 居中图标 -->
+    <style name="Theme.Shuochen.Splash" parent="Theme.Shuochen">
+        <item name="android:windowBackground">@drawable/splash_window_bg</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+</resources>

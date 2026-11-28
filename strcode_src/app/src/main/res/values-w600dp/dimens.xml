@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 平板：数值对齐网页版 CSS 断点（768~1023 侧栏 280px；≥1024 侧栏 300px；
+     对话列 max-width min(70%, 640px)；chat-list 左右 padding 18px；.panel 宽 380px） -->
+<resources>
+    <dimen name="nav_width">280dp</dimen>
+    <dimen name="chat_column_max">640dp</dimen>
+    <dimen name="chat_side_padding">18dp</dimen>
+    <dimen name="side_panel_width">380dp</dimen>
+    <dimen name="nav_host_width">280dp</dimen>
+    <dimen name="login_form_max">400dp</dimen>
+    <dimen name="dialog_max_width">460dp</dimen>
+    <dimen name="input_bar_margin_h">120dp</dimen>
+    <dimen name="input_bar_input_min">420dp</dimen>
+</resources>

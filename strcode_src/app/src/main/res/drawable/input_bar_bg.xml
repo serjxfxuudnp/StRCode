@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 输入栏整体容器：纯色圆角面板 + 细边框（对齐 11.0.0 旧源码输入栏实现） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/input_bar_solid"/>
+    <corners android:radius="24dp"/>
+    <stroke
+        android:width="1dp"
+        android:color="@color/border"/>
+</shape>

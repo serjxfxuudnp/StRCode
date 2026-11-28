@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 历史加载骨架条：只用已有的 tool_bg 色与圆角档位，不引入新配色 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/tool_bg" />
+    <corners android:radius="@dimen/radius_control" />
+</shape>

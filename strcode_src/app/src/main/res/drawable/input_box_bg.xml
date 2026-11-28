@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 输入框：半透明面板，透出背后聊天内容的毛玻璃模糊层（与弹窗面板同观感） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/input_box_tint"/>
+    <corners android:radius="24dp"/>
+</shape>

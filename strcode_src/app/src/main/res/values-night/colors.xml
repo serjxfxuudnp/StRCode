@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#101014</color>
+    <color name="surface">#18181E</color>
+    <color name="surface_variant">#202027</color>
+    <color name="input_bar_solid">#202027</color>
+    <color name="input_bar_tint">#80202027</color>
+    <color name="input_box_tint">#80202027</color>
+    <color name="icon_bg_tint">#80202027</color>
+    <color name="primary">#E8E8EC</color>
+    <!-- 开关开启态专用色：深浅模式统一为品牌蓝，避免跟随 primary 在深色下反成近白导致"白轨道+白滑块"糊成一片 -->
+    <color name="switch_on">#2E7CF6</color>
+    <color name="primary_button">#26262A</color>
+    <color name="primary_dark">#FFFFFF</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="text_primary">#EDEDF0</color>
+    <color name="text_secondary">#9A9AA2</color>
+    <color name="border">#2C2C35</color>
+    <!-- 设置页板块：深色下更深的页面背景 + 略提亮的卡片 -->
+    <color name="settings_bg">#121216</color>
+    <color name="settings_card">#22222A</color>
+    <color name="user_bubble">#26262A</color>
+    <color name="ai_bubble">#232330</color>
+    <color name="tool_bg">#26262B</color>
+    <color name="tool_border">#3A3A44</color>
+    <color name="scrim">#99000000</color>
+    <color name="ok">#3ECF8E</color>
+    <color name="err">#FF6369</color>
+    <color name="blue">#4285F4</color>
+    <color name="deep_pill_bg_on">#1A2744</color>
+    <color name="deep_icon_off_filter">#EDEDF0</color>
+    <color name="top_gradient_start">#B3101014</color>
+    <!-- 底部输入栏柔光晕（深色主题）：略提亮蓝，暗背景下可见 -->
+    <color name="bottom_glow_linear_start">#3D4285F4</color>
+    <color name="bottom_glow_linear_mid">#224285F4</color>
+    <color name="bottom_glow_linear_end">#004285F4</color>
+    <color name="bottom_glow_radial_start">#4A4285F4</color>
+    <color name="bottom_glow_radial_end">#004285F4</color>
+    <color name="icon_bg_gradient_start">#B3202027</color>
+    <color name="icon_bg_solid">#E624242B</color>
+    <color name="model_pill_bg">#E624242B</color>
+    <!-- 胶囊/悬浮按钮：纯色不透明背景，无边框 -->
+    <color name="chip_solid">#24242B</color>
+    <color name="nav_icon_tint">#EDEDF0</color>
+    <!-- 临时命令会话按钮图标：深色模式白色 -->
+    <color name="cmd_session_icon_tint">#FFFFFF</color>
+    <color name="icon_tint">#2E2E34</color>
+    <color name="menu_overlay">#F518181E</color>
+    <color name="menu_item_press">#14FFFFFF</color>
+    <!-- 高危命令确认卡：不透明实底，避免聊天内容从卡后透出 -->
+    <color name="confirm_bg">#2E1A1C</color>
+    <color name="confirm_bg_stroke">#FF6369</color>
+    <color name="confirm_title">#FF6369</color>
+    <color name="confirm_cmd_text">#EDEDF0</color>
+    <color name="confirm_risk_text">#FFC860</color>
+    <color name="confirm_btn_reject_bg">#26FFFFFF</color>
+    <color name="confirm_btn_reject_text">#B8C0CC</color>
+    <!-- AI 提问卡：不透明实底，避免聊天内容从卡后透出 -->
+    <color name="ask_bg">#1E2238</color>
+    <color name="ask_bg_stroke">#5A6BB0</color>
+    <color name="ask_title">#7B93FF</color>
+    <color name="ask_text">#EDEDF0</color>
+    <color name="ask_input_bg">#26262F</color>
+    <color name="ask_input_stroke">#3A3A44</color>
+    <color name="ask_hint">#9AA3B2</color>
+    <color name="ask_chip_bg">#26262F</color>
+    <color name="ask_chip_stroke">#3A3A44</color>
+    <color name="ask_chip_text">#EDEDF0</color>
+    <color name="ask_chip_sel_bg">#2A3A66</color>
+    <color name="ask_chip_sel_text">#8FA8FF</color>
+    <color name="ask_confirm_bg">#5C6470</color>
+    <color name="ask_confirm_disabled_bg">#3A3A44</color>
+    <color name="ask_confirm_disabled_text">#9AA3B2</color>
+    <!-- 数据统计页 -->
+    <color name="stats_bg">#101014</color>
+    <color name="stats_card">#1C1C22</color>
+    <color name="stats_sub">#26262E</color>
+    <color name="stats_dot">#3A3A44</color>
+    <color name="stats_bar_start">#9B7BE0</color>
+    <color name="stats_bar_end">#C9B6F5</color>
+    <color name="stats_line">#C9B6F5</color>
+    <color name="stats_line_fill">#8FA8FF</color>
+    <color name="stats_donut_in">#7C8CF0</color>
+    <color name="stats_donut_out">#A98BE8</color>
+    <color name="stats_donut_reason">#8FD0FF</color>
+</resources>

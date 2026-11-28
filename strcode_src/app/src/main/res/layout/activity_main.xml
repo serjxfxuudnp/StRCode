@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- 两列容器：手机端左侧栏宽 0dp（侧栏仍是覆盖式抽屉，观感不变）；
+             平板端左列变常驻容器，运行时把侧栏搬进去固定显示 -->
+        <LinearLayout
+            android:id="@+id/columns"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/navHost"
+                android:layout_width="@dimen/nav_host_width"
+                android:layout_height="match_parent"
+                android:foreground="@drawable/nav_divider" />
+
+            <!-- 主内容 -->
+            <LinearLayout
+                android:id="@+id/mainContent"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+            
+
+            <!-- 聊天区容器：输入栏悬浮于其上，左右留白透出聊天内容 -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:animateLayoutChanges="true">
+
+                <!-- 聊天区 -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvChat"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingStart="@dimen/chat_side_padding"
+                    android:paddingEnd="@dimen/chat_side_padding"
+                    android:paddingTop="72dp"
+                    android:paddingBottom="84dp" />
+
+                <!-- 空状态 -->
+                <LinearLayout
+                    android:id="@+id/emptyState"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="28dp">
+
+                    <com.shuochen.util.BlinkAvatar
+                        android:id="@+id/emptyAvatar"
+                        android:layout_width="86dp"
+                        android:layout_height="86dp"
+                        android:contentDescription="@string/desc_shuochen"
+                        android:tag="desc:desc_shuochen" />
+
+                    <TextView
+                        android:id="@+id/emptyBubble"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="22dp"
+                        android:background="@drawable/bubble_ai"
+                        android:gravity="center"
+                        android:lineSpacingExtra="3dp"
+                        android:padding="16dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                </FrameLayout>
+
+                <!-- 底部蓝色柔光晕：贴底铺开，绘制在输入栏下层，不拦截点击 -->
+                <View
+                    android:id="@+id/bottomGlow"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:background="@drawable/bottom_glow"
+                    android:clickable="false"
+                    android:focusable="false" />
+
+                <!-- 底部悬浮容器：图片卡片 + 输入栏，随内容自动增高不重叠 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:orientation="vertical">
+
+                <!-- 待发送图片卡片（与输入栏同侧留白、同卡片风格，悬浮于输入栏上方） -->
+                <FrameLayout
+                    android:id="@+id/pendingImageHost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/input_bar_margin_h"
+                    android:layout_marginEnd="@dimen/input_bar_margin_h"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/pending_image_bg"
+                    android:padding="12dp"
+                    android:visibility="gone" />
+
+                <!-- 交互卡片宿主：AI 提问卡 / 高危命令确认卡「输入栏就地变身」时显示于此，
+                     与输入栏同底板样式、同留白；平时隐藏，应答完成或切对话后收起并恢复输入栏 -->
+                <LinearLayout
+                    android:id="@+id/interactionHost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/input_bar_margin_h"
+                    android:layout_marginEnd="@dimen/input_bar_margin_h"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
+                <!-- 输入栏（悬浮底部，浅色圆角面板自适应内容宽度并居中，左右留白透出聊天内容） -->
+                <LinearLayout
+                    android:id="@+id/inputBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/input_bar_margin_h"
+                    android:layout_marginEnd="@dimen/input_bar_margin_h"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/input_bar_bg"
+                    android:orientation="vertical"
+                    android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <EditText
+                    android:id="@+id/etInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:minWidth="@dimen/input_bar_input_min"
+                    android:background="@drawable/input_bg"
+                    android:hint="@string/send_hint"
+                    android:tag="hint:send_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine"
+                    android:maxLines="4"
+                    android:minHeight="46dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="6dp"
+                    android:gravity="end"
+                    android:orientation="horizontal">
+
+                <!-- 深度思考胶囊：默认关闭（灰），点击激活（蓝），高度与发送/图片按钮一致 -->
+                <LinearLayout
+                    android:id="@+id/deepPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/deep_pill_bg_off"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/deepPillIcon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@string/deep_thinking" />
+
+                    <TextView
+                        android:id="@+id/deepPillText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:text="@string/deep_thinking"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <!-- 从右往左：第一个是发送键，第二个是图片按钮 -->
+                <ImageButton
+                    android:id="@+id/btnImage"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="2dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/desc_upload_image"
+                    android:tag="desc:desc_upload_image" />
+
+                <ImageButton
+                    android:id="@+id/btnSend"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="bottom"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/send"
+                    android:tag="desc:send" />
+                </LinearLayout>
+            </LinearLayout>
+            </LinearLayout>
+
+            <!-- 顶部渐变遮罩条：半透明白往下渐隐，悬浮按钮/胶囊浮于其上 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:layout_gravity="top"
+                android:background="@drawable/top_gradient_overlay"
+                android:clickable="false"
+                android:focusable="false" />
+
+            <!-- 悬浮菜单按钮：唯一的侧边栏入口（平板常驻模式下由 applyTabletLayout 隐藏） -->
+            <ImageButton
+                android:id="@+id/btnMenu"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="14dp"
+                android:layout_marginStart="14dp"
+                android:background="@drawable/chip_solid_bg"
+                android:contentDescription="@string/desc_menu"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_menu_sidebar"
+                app:tint="@color/nav_icon_tint" />
+
+            <!-- 悬浮模型胶囊：右上角显示当前模型，与侧边栏悬浮按钮同高、纯白底无阴影带灰边框 -->
+            <!-- 点击后胶囊自身原地动画展开为模型列表（不用独立弹窗），面板与胶囊同层叠放、右上角对齐 -->
+            <FrameLayout
+                android:id="@+id/modelMenuHost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="14dp"
+                android:clipChildren="true">
+
+                <!-- 右上角两个圆按钮：左=新建对话，右=切换模型；作为展开动画锚点 -->
+                <LinearLayout
+                    android:id="@+id/modelPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:layout_gravity="top|end"
+                    android:background="@drawable/chip_solid_bg"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/btnNewChat"
+                        android:layout_width="46dp"
+                        android:layout_height="match_parent"
+                        android:background="@null"
+                        android:contentDescription="@string/new_chat"
+                        android:padding="11dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_new_chat"
+                        app:tint="@color/nav_icon_tint" />
+
+                    <ImageButton
+                        android:id="@+id/btnSwitchModel"
+                        android:layout_width="46dp"
+                        android:layout_height="match_parent"
+                        android:background="@null"
+                        android:contentDescription="@string/settings_model"
+                        android:padding="11dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_switch_model"
+                        app:tint="@color/nav_icon_tint" />
+                </LinearLayout>
+
+                <ScrollView
+                    android:id="@+id/modelMenuPanel"
+                    android:layout_width="220dp"
+                    android:layout_height="46dp"
+                    android:layout_gravity="top|end"
+                    android:background="@drawable/card_bg"
+                    android:scrollbars="none"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/modelMenuList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="6dp" />
+                </ScrollView>
+            </FrameLayout>
+            </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 左侧边栏（手机端为抽屉；平板端被移到 navHost 内作固定列） -->
+        <LinearLayout
+            android:id="@+id/sidebar"
+            android:layout_width="@dimen/nav_width"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:background="@color/surface"
+            android:orientation="vertical">
+
+            <!-- 朔辰(首页)：头像 + 名称 + 项目文件/设置 图标（仿 Aether 顶部样式） -->
+            <LinearLayout
+                android:id="@+id/navHome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+                <ImageView
+                    android:id="@+id/navHomeAvatar"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:contentDescription="@string/desc_shuochen"
+                    android:tag="desc:desc_shuochen" />
+
+                <TextView
+                    android:id="@+id/navHomeBrand"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/btnNavFiles"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/project_files"
+                    android:focusable="true"
+                    android:src="@drawable/ic_nav_folder_outlined"
+                    android:tint="@color/nav_icon_tint" />
+
+                <ImageView
+                    android:id="@+id/btnNavSettings"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="10dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/settings"
+                    android:focusable="true"
+                    android:src="@drawable/ic_nav_settings_outlined"
+                    android:tint="@color/nav_icon_tint" />
+
+            </LinearLayout>
+
+            <!-- 更多：默认折叠成一行，展开后显示 技能广场 / 人格广场 -->
+            <LinearLayout
+                android:id="@+id/navMoreBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/navMoreToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp">
+
+                    <ImageView
+                        android:id="@+id/navMoreIcon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@string/plaza_more"
+                        android:src="@drawable/ic_plaza_more"
+                        android:tint="@color/nav_icon_tint" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:text="@string/plaza_more"
+                        android:tag="text:plaza_more"
+                        android:textColor="@color/nav_icon_tint"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:id="@+id/navMoreArrow"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_chevron_down"
+                        android:tint="@color/nav_icon_tint" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/navMoreExpanded"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/btnSkillPlaza"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:gravity="center_vertical"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@string/plaza_skill"
+                            android:src="@drawable/ic_plaza_skill"
+                            android:tint="@color/nav_icon_tint" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/plaza_skill"
+                            android:tag="text:plaza_skill"
+                            android:textColor="@color/nav_icon_tint"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnPersonaPlaza"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:gravity="center_vertical"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@string/plaza_persona"
+                            android:src="@drawable/ic_plaza_persona"
+                            android:tint="@color/nav_icon_tint" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/plaza_persona"
+                            android:tag="text:plaza_persona"
+                            android:textColor="@color/nav_icon_tint"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 数据管理：不折叠，直接显示 -->
+            <LinearLayout
+                android:id="@+id/btnDataManager"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/data_manager_title"
+                    android:src="@drawable/ic_data_manager"
+                    android:tint="@color/nav_icon_tint" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:text="@string/data_manager_title"
+                    android:textColor="@color/nav_icon_tint"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- 定时任务：不折叠，直接显示 -->
+            <LinearLayout
+                android:id="@+id/btnScheduleShortcut"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/schedule_title"
+                    android:src="@drawable/ic_schedule_shortcut"
+                    android:tint="@color/nav_icon_tint" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:text="@string/schedule_title"
+                    android:textColor="@color/nav_icon_tint"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- 对话列表标题 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="18dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="2dp"
+                android:text="@string/conversations"
+                android:tag="text:conversations"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvConversations"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:paddingTop="6dp" />
+
+            <!-- 底部操作行：临时命令会话按钮（仅AI执行命令期间显示） + 新建对话胶囊 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- 临时命令行会话按钮：圆形、仅图标；无会话时隐藏 -->
+                <ImageButton
+                    android:id="@+id/btnCmdSession"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/cmd_session_btn_bg"
+                    android:contentDescription="@string/cmd_session_btn_desc"
+                    android:padding="9dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_cmd_session"
+                    android:visibility="gone" />
+
+                <!-- 新建对话：底部“聊天”小胶囊（自适应宽度，保持原胶囊配色） -->
+                <TextView
+                    android:id="@+id/btnNavNewChat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/chat_pill_bg"
+                    android:gravity="center_vertical"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="@string/chat"
+                    android:textColor="@color/primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+    </LinearLayout>
+    </androidx.drawerlayout.widget.DrawerLayout>
+
+    <!-- 右侧内容页：平板端把 数据管理/定时任务/技能广场/人格广场 直接切换进右侧对话区，
+         左边距 = 常驻侧栏宽度，只覆盖右侧；手机端宽 0 不使用（走全屏 Activity） -->
+    <FrameLayout
+        android:id="@+id/contentPageHost"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/nav_host_width"
+        android:background="@color/surface"
+        android:visibility="gone" />
+
+    <!-- 右侧面板覆盖层（文件 / 云盘 / 设置） -->
+    <FrameLayout
+        android:id="@+id/rightOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/scrim" />
+
+        <FrameLayout
+            android:id="@+id/panelHost"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!-- 断网提示覆盖层 -->
+    <FrameLayout
+        android:id="@+id/offlineOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/offlineIcon"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:background="@drawable/ic_offline_circle"
+                android:contentDescription="@string/desc_offline"
+                android:tag="desc:desc_offline"
+                android:padding="12dp"
+                android:src="@drawable/ic_offline" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/offline_title"
+                android:tag="text:offline_title"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/offline_desc"
+                android:tag="text:offline_desc"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnRetry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/login_btn_bg"
+                android:gravity="center"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:text="@string/offline_retry"
+                android:tag="text:offline_retry"
+                android:textColor="@color/on_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>
